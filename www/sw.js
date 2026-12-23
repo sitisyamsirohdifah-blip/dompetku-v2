@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dompetku-firebase-v2';
+const CACHE_NAME = 'dompetku-firebase-v4';
 const APP_SHELL = [
   './',
   './index.html',
