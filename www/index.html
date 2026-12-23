@@ -679,8 +679,15 @@
             <input id="txTanggal" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <label id="txNominalLabel" class="block text-xs font-semibold mb-1">Nominal (IDR Rp)</label>
-            <input id="txNominal" type="number" min="1" step="any" required placeholder="Contoh: 150000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label id="txNominalLabel" class="block text-xs font-semibold mb-1">Nominal</label>
+            <div class="relative flex items-center">
+              <span id="txNominalPrefix" class="absolute left-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 pointer-events-none select-none">Rp</span>
+              <input id="txNominal" type="number" min="0.001" step="any" required placeholder="Contoh: 15000" class="w-full pl-12 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div id="txCurrencyMismatchHint" class="hidden mt-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-lg px-2 py-1">
+              <span id="txMismatchText"></span>
+              <button type="button" id="btnSwitchWalletToBase" class="font-bold underline text-emerald-700 dark:text-emerald-300 whitespace-nowrap"></button>
+            </div>
           </div>
         </div>
 
@@ -774,7 +781,7 @@
           <select id="bgtKategori" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></select>
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1">Batas Anggaran (Rp)</label>
+          <label id="bgtLimitLabel" class="block text-xs font-semibold mb-1">Batas Anggaran</label>
           <input id="bgtLimit" type="number" min="1" step="any" required placeholder="Contoh: 1500000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
         </div>
         <div class="pt-2 flex justify-end gap-2">
@@ -845,7 +852,7 @@
           <select id="walletCurrency" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
         </div>
         <div>
-          <label id="walletSaldoAwalLabel" class="block text-xs font-semibold mb-1">Saldo Awal (IDR Rp)</label>
+          <label id="walletSaldoAwalLabel" class="block text-xs font-semibold mb-1">Saldo Awal</label>
           <input id="walletSaldoAwal" type="number" step="any" value="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
         </div>
         <div>
@@ -992,7 +999,7 @@
           <div class="font-semibold text-sm flex items-center gap-2">
             <i data-lucide="file-plus" class="w-4 h-4 text-emerald-600"></i> Mulai Kosong
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">5 dompet default (saldo Rp 0), 15 kategori, 0 transaksi. Cocok untuk akun baru.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">5 dompet default (saldo 0), 15 kategori, 0 transaksi. Cocok untuk akun baru.</p>
         </button>
 
         <button id="btnOnboardSeed" class="w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/30 transition">
@@ -1029,6 +1036,13 @@
           <label class="block text-xs font-semibold mb-1">Mata Uang Utama (Ringkasan & Grafik)</label>
           <select id="cfgBaseCurrency" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
           <p class="text-[11px] text-slate-400 mt-1">Semua total Dashboard, grafik, anggaran, dan laporan akan dikonversi otomatis ke mata uang ini.</p>
+          <label class="mt-3 flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 cursor-pointer">
+            <input id="cfgApplyToAllWallets" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded accent-emerald-600 shrink-0" />
+            <span class="text-xs text-slate-700 dark:text-slate-200 leading-snug">
+              <strong class="block text-emerald-800 dark:text-emerald-300">Terapkan juga ke semua dompet</strong>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Ubah simbol mata uang semua dompet tanpa mengubah angka saldo (hilangkan centang jika Anda memakai dompet multi-mata uang).</span>
+            </span>
+          </label>
         </div>
 
         <div class="space-y-2">
@@ -2286,8 +2300,27 @@
       const srcCur = getAccountCurrency(srcAcc);
       const dstCur = getAccountCurrency(dstAcc);
       const srcMeta = CURRENCIES[srcCur] || CURRENCIES.IDR;
-      document.getElementById('txNominalLabel').textContent = `Nominal (${srcCur} ${srcMeta.symbol.trim()})`;
-      document.getElementById('txNominal').step = srcMeta.decimals === 0 ? '1' : 'any';
+      const baseCur = getBaseCurrency();
+      document.getElementById('txNominalLabel').textContent = `Nominal (${srcCur})`;
+      const prefixEl = document.getElementById('txNominalPrefix');
+      if (prefixEl) prefixEl.textContent = srcMeta.symbol.trim();
+      const nomInp = document.getElementById('txNominal');
+      const padLeft = srcMeta.symbol.trim().length >= 3 ? 'pl-14' : (srcMeta.symbol.trim().length >= 2 ? 'pl-11' : 'pl-8');
+      nomInp.classList.remove('pl-8', 'pl-11', 'pl-12', 'pl-14');
+      nomInp.classList.add(padLeft);
+      nomInp.step = srcMeta.decimals === 0 ? '1' : (srcMeta.decimals === 3 ? '0.001' : '0.01');
+      nomInp.placeholder = srcMeta.decimals === 0 ? 'Contoh: 15000' : (srcMeta.decimals === 3 ? 'Contoh: 1.500' : 'Contoh: 25.50');
+
+      const mismatchEl = document.getElementById('txCurrencyMismatchHint');
+      if (mismatchEl) {
+        if (srcCur !== baseCur) {
+          document.getElementById('txMismatchText').textContent = `Dompet "${srcAcc}" memakai ${srcCur}.`;
+          document.getElementById('btnSwitchWalletToBase').textContent = `Ganti ke ${baseCur}`;
+          mismatchEl.classList.remove('hidden');
+        } else {
+          mismatchEl.classList.add('hidden');
+        }
+      }
 
       const isCross = jenis === 'Transfer' && srcAcc !== dstAcc && srcCur !== dstCur;
       const wrap = document.getElementById('txCrossCurrencyWrap');
@@ -2360,6 +2393,15 @@
     function openBudgetModal(bgt = null) {
       const expCats = state.data.categories.filter(c => c.jenis === 'Pengeluaran');
       document.getElementById('bgtKategori').innerHTML = expCats.map(c => `<option value="${escapeHtml(c.nama)}">${escapeHtml(c.nama)}</option>`).join('');
+      const bgtCur = getBaseCurrency();
+      const bgtMeta = CURRENCIES[bgtCur] || CURRENCIES.IDR;
+      const bgtLbl = document.getElementById('bgtLimitLabel');
+      if (bgtLbl) bgtLbl.textContent = `Batas Anggaran (${bgtCur} ${bgtMeta.symbol.trim()})`;
+      const bgtInp = document.getElementById('bgtLimit');
+      if (bgtInp) {
+        bgtInp.step = bgtMeta.decimals === 0 ? '1' : (bgtMeta.decimals === 3 ? '0.001' : '0.01');
+        bgtInp.placeholder = bgtMeta.decimals === 0 ? 'Contoh: 150000' : 'Contoh: 250.00';
+      }
       if (bgt) {
         document.getElementById('modalBudgetTitle').textContent = 'Edit Anggaran';
         document.getElementById('bgtId').value = bgt.id;
@@ -2401,7 +2443,7 @@
         document.getElementById('walletId').value = acc.id;
         document.getElementById('walletNama').value = acc.nama;
         populateCurrencySelect(document.getElementById('walletCurrency'), cur);
-        document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${(CURRENCIES[cur] || CURRENCIES.IDR).symbol.trim()})`;
+        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = wMeta.decimals === 0 ? '1' : (wMeta.decimals === 3 ? '0.001' : '0.01');
         document.getElementById('walletSaldoAwal').value = acc.saldoAwal;
         document.getElementById('walletCatatan').value = acc.catatan || '';
       } else {
@@ -2410,7 +2452,7 @@
         document.getElementById('walletId').value = '';
         document.getElementById('walletNama').value = '';
         populateCurrencySelect(document.getElementById('walletCurrency'), cur);
-        document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${(CURRENCIES[cur] || CURRENCIES.IDR).symbol.trim()})`;
+        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = wMeta.decimals === 0 ? '1' : (wMeta.decimals === 3 ? '0.001' : '0.01');
         document.getElementById('walletSaldoAwal').value = 0;
         document.getElementById('walletCatatan').value = '';
       }
@@ -2631,9 +2673,20 @@
       });
       document.getElementById('txNominal').addEventListener('input', () => updateTxCurrencyUI(true));
       document.getElementById('btnRecalcTransfer').addEventListener('click', () => updateTxCurrencyUI(true));
+      document.getElementById('btnSwitchWalletToBase').addEventListener('click', () => {
+        const srcAccName = document.getElementById('txAkun').value;
+        const baseCur = getBaseCurrency();
+        const acc = state.data.accounts.find(a => a.nama === srcAccName);
+        if (!acc) return;
+        acc.currency = baseCur;
+        saveStateData();
+        updateTxCurrencyUI(true);
+        refreshAll();
+        showToast(`Dompet "${srcAccName}" diubah ke ${baseCur}.`);
+      });
       document.getElementById('walletCurrency').addEventListener('change', e => {
         const cur = e.target.value || 'IDR';
-        document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${(CURRENCIES[cur] || CURRENCIES.IDR).symbol.trim()})`;
+        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = wMeta.decimals === 0 ? '1' : (wMeta.decimals === 3 ? '0.001' : '0.01');
       });
       ['btnDashCurrency', 'btnWalletCurrency', 'btnAccCurrency', 'btnAccCurrencyOffline'].forEach(id => {
         const el = document.getElementById(id);
@@ -2646,7 +2699,15 @@
       document.getElementById('formCurrency').addEventListener('submit', e => {
         e.preventDefault();
         ensureCurrencyDefaults(state.data);
-        state.data.baseCurrency = document.getElementById('cfgBaseCurrency').value || 'IDR';
+        const newBase = document.getElementById('cfgBaseCurrency').value || 'IDR';
+        const applyAll = document.getElementById('cfgApplyToAllWallets').checked;
+        state.data.baseCurrency = newBase;
+        if (applyAll && Array.isArray(state.data.accounts)) {
+          state.data.accounts.forEach(a => { a.currency = newBase; });
+          if (Array.isArray(state.data.transactions)) {
+            state.data.transactions.forEach(t => { t.currency = newBase; });
+          }
+        }
         document.querySelectorAll('[data-rate-code]').forEach(inp => {
           const code = inp.dataset.rateCode;
           const val = parseFloat(inp.value);
@@ -2656,7 +2717,9 @@
         saveStateData();
         closeModal('modalCurrency');
         refreshAll();
-        showToast(`Mata uang utama diubah ke ${state.data.baseCurrency}!`);
+        showToast(applyAll
+          ? `Mata uang utama & semua dompet diubah ke ${newBase}!`
+          : `Mata uang utama diubah ke ${newBase} (dompet tetap).`);
       });
       document.getElementById('txKategori').addEventListener('change', () => populateTxSubcategories());
 
