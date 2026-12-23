@@ -38,7 +38,7 @@ jobs:
 
       - name: Apply custom Android app icons
         run: |
-          if [ ! -d "android-icons" ]; then
+          if [ -d "android-icons" ]; then
             cp -rf android-icons/mipmap-* android/app/src/main/res/
             mkdir -p android/app/src/main/res/values
             cp -rf android-icons/values/ic_launcher_background.xml android/app/src/main/res/values/
@@ -60,4 +60,4 @@ jobs:
           path: DompetKu-debug.apk
           retention-days: 30
 
-          retention-days: 30
+          
