@@ -14,10 +14,11 @@
  * ============================================================================
  */
 window.FIREBASE_CONFIG = {
-  apiKey: "ISI_API_KEY_ANDA",
-  authDomain: "ISI_PROJECT_ID.firebaseapp.com",
-  projectId: "ISI_PROJECT_ID",
-  storageBucket: "ISI_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "ISI_SENDER_ID",
-  appId: "ISI_APP_ID"
+  apiKey: "AIzaSyBL5g7Vh0pAGqw1X5AgbhIwHhrBF-0eUoI",
+  authDomain: "dompetku-d5144.firebaseapp.com",
+  projectId: "dompetku-d5144",
+  storageBucket: "dompetku-d5144.firebasestorage.app",
+  messagingSenderId: "1026385232596",
+  appId: "1:1026385232596:web:20505a0717afac09c13141",
+  measurementId: "G-9Q4RTVM1F2"
 };
