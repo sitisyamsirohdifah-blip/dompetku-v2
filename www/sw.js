@@ -1,7 +1,8 @@
-const CACHE_NAME = 'dompetku-v1';
+const CACHE_NAME = 'dompetku-firebase-v2';
 const APP_SHELL = [
   './',
   './index.html',
+  './firebase-config.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
@@ -23,6 +24,16 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const url = event.request.url;
+  // Jangan cache request API Firebase / Firestore / Auth
+  if (
+    url.includes('firestore.googleapis.com') ||
+    url.includes('identitytoolkit.googleapis.com') ||
+    url.includes('securetoken.googleapis.com') ||
+    url.includes('firebaseio.com')
+  ) {
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
