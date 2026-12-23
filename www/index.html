@@ -682,7 +682,7 @@
             <label id="txNominalLabel" class="block text-xs font-semibold mb-1">Nominal</label>
             <div class="relative flex items-center">
               <span id="txNominalPrefix" class="absolute left-3 text-xs font-bold text-emerald-700 dark:text-emerald-300 pointer-events-none select-none">Rp</span>
-              <input id="txNominal" type="number" min="0.001" step="any" required placeholder="Contoh: 15000" class="w-full pl-12 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="txNominal" type="number" min="0" step="any" inputmode="decimal" required placeholder="Contoh: 15000" class="w-full pl-12 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div id="txCurrencyMismatchHint" class="hidden mt-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 rounded-lg px-2 py-1">
               <span id="txMismatchText"></span>
@@ -697,7 +697,7 @@
             <label id="txNominalTujuanLabel" class="text-xs font-semibold text-sky-800 dark:text-sky-200">Nominal Diterima (Dompet Tujuan)</label>
             <button type="button" id="btnRecalcTransfer" class="text-[11px] font-semibold text-sky-700 dark:text-sky-300 underline">Hitung Kurs</button>
           </div>
-          <input id="txNominalTujuan" type="number" min="0" step="any" placeholder="Otomatis dari kurs..." class="w-full px-3 py-2 rounded-xl border border-sky-200 dark:border-sky-700 bg-white dark:bg-slate-900 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <input id="txNominalTujuan" type="number" min="0" step="any" inputmode="decimal" placeholder="Otomatis dari kurs..." class="w-full px-3 py-2 rounded-xl border border-sky-200 dark:border-sky-700 bg-white dark:bg-slate-900 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500" />
           <p id="txCrossCurrencyHint" class="text-[11px] text-sky-700/80 dark:text-sky-300/80"></p>
         </div>
 
@@ -782,7 +782,7 @@
         </div>
         <div>
           <label id="bgtLimitLabel" class="block text-xs font-semibold mb-1">Batas Anggaran</label>
-          <input id="bgtLimit" type="number" min="1" step="any" required placeholder="Contoh: 1500000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
+          <input id="bgtLimit" type="number" min="0" step="any" inputmode="decimal" required placeholder="Contoh: 1500000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" data-close="modalBudget" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
@@ -853,7 +853,7 @@
         </div>
         <div>
           <label id="walletSaldoAwalLabel" class="block text-xs font-semibold mb-1">Saldo Awal</label>
-          <input id="walletSaldoAwal" type="number" step="any" value="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
+          <input id="walletSaldoAwal" type="number" step="any" inputmode="decimal" value="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Catatan</label>
@@ -2308,7 +2308,7 @@
       const padLeft = srcMeta.symbol.trim().length >= 3 ? 'pl-14' : (srcMeta.symbol.trim().length >= 2 ? 'pl-11' : 'pl-8');
       nomInp.classList.remove('pl-8', 'pl-11', 'pl-12', 'pl-14');
       nomInp.classList.add(padLeft);
-      nomInp.step = srcMeta.decimals === 0 ? '1' : (srcMeta.decimals === 3 ? '0.001' : '0.01');
+      nomInp.step = 'any';
       nomInp.placeholder = srcMeta.decimals === 0 ? 'Contoh: 15000' : (srcMeta.decimals === 3 ? 'Contoh: 1.500' : 'Contoh: 25.50');
 
       const mismatchEl = document.getElementById('txCurrencyMismatchHint');
@@ -2381,7 +2381,7 @@
                     <div class="text-xs font-bold truncate">${c.code} (${c.symbol.trim()}) <span class="font-normal text-slate-500">· ${escapeHtml(c.name.split(' — ')[0])}</span></div>
                     <div class="text-[10px] text-slate-400">1 ${c.code} = ? IDR</div>
                   </div>
-                  <input type="number" min="0.0001" step="any" data-rate-code="${c.code}" value="${val}" class="w-24 sm:w-28 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-right tabular-nums font-semibold shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                  <input type="number" min="0" step="any" inputmode="decimal" data-rate-code="${c.code}" value="${val}" class="w-24 sm:w-28 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-right tabular-nums font-semibold shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
                 </div>`;
             }).join('')}
           </div>
@@ -2399,7 +2399,7 @@
       if (bgtLbl) bgtLbl.textContent = `Batas Anggaran (${bgtCur} ${bgtMeta.symbol.trim()})`;
       const bgtInp = document.getElementById('bgtLimit');
       if (bgtInp) {
-        bgtInp.step = bgtMeta.decimals === 0 ? '1' : (bgtMeta.decimals === 3 ? '0.001' : '0.01');
+        bgtInp.step = 'any';
         bgtInp.placeholder = bgtMeta.decimals === 0 ? 'Contoh: 150000' : 'Contoh: 250.00';
       }
       if (bgt) {
@@ -2443,7 +2443,7 @@
         document.getElementById('walletId').value = acc.id;
         document.getElementById('walletNama').value = acc.nama;
         populateCurrencySelect(document.getElementById('walletCurrency'), cur);
-        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = wMeta.decimals === 0 ? '1' : (wMeta.decimals === 3 ? '0.001' : '0.01');
+        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = 'any';
         document.getElementById('walletSaldoAwal').value = acc.saldoAwal;
         document.getElementById('walletCatatan').value = acc.catatan || '';
       } else {
@@ -2452,7 +2452,7 @@
         document.getElementById('walletId').value = '';
         document.getElementById('walletNama').value = '';
         populateCurrencySelect(document.getElementById('walletCurrency'), cur);
-        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = wMeta.decimals === 0 ? '1' : (wMeta.decimals === 3 ? '0.001' : '0.01');
+        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = 'any';
         document.getElementById('walletSaldoAwal').value = 0;
         document.getElementById('walletCatatan').value = '';
       }
@@ -2686,7 +2686,7 @@
       });
       document.getElementById('walletCurrency').addEventListener('change', e => {
         const cur = e.target.value || 'IDR';
-        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = wMeta.decimals === 0 ? '1' : (wMeta.decimals === 3 ? '0.001' : '0.01');
+        const wMeta = CURRENCIES[cur] || CURRENCIES.IDR; document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${wMeta.symbol.trim()})`; document.getElementById('walletSaldoAwal').step = 'any';
       });
       ['btnDashCurrency', 'btnWalletCurrency', 'btnAccCurrency', 'btnAccCurrencyOffline'].forEach(id => {
         const el = document.getElementById(id);
@@ -2736,6 +2736,11 @@
         const srcCurSave = getAccountCurrency(akun);
         const dstCurSave = jenis === 'Transfer' ? getAccountCurrency(akunTujuan) : srcCurSave;
         const nomSave = parseFloat(document.getElementById('txNominal').value) || 0;
+        if (nomSave <= 0) {
+          showToast('Nominal transaksi harus lebih dari 0.', 'error');
+          document.getElementById('txNominal').focus();
+          return;
+        }
         let nomTujuanSave = null;
         if (jenis === 'Transfer' && srcCurSave !== dstCurSave) {
           const rawTujuan = parseFloat(document.getElementById('txNominalTujuan').value);
@@ -2799,6 +2804,11 @@
         const bulan = document.getElementById('bgtBulan').value;
         const kategori = document.getElementById('bgtKategori').value;
         const limit = parseFloat(document.getElementById('bgtLimit').value) || 0;
+        if (limit <= 0) {
+          showToast('Batas anggaran harus lebih dari 0.', 'error');
+          document.getElementById('bgtLimit').focus();
+          return;
+        }
         if (id) {
           const idx = state.data.budgets.findIndex(b => b.id === id);
           if (idx !== -1) state.data.budgets[idx] = { id, bulan, kategori, limit };
