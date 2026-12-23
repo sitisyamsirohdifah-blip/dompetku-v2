@@ -205,7 +205,11 @@
               <h2 class="text-2xl font-bold tracking-tight">Ringkasan Keuangan</h2>
               <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Data dari <span class="font-medium text-slate-700 dark:text-slate-300">Pengeluaran Bulanan MoneyLover Terbaru.xlsx</span></p>
             </div>
-            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+              <button id="btnDashCurrency" type="button" class="px-3 py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-1.5 shrink-0 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition" title="Pengaturan Mata Uang & Kurs">
+                <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+                <span id="dashCurrencyBadge">IDR</span>
+              </button>
               <select id="dashMonthFilter" class="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
               <select id="dashAccountFilter" class="w-full sm:w-auto px-3 py-2.5 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
             </div>
@@ -477,6 +481,9 @@
               <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Saldo otomatis terhitung dari Saldo Awal + Pemasukan − Pengeluaran ± Transfer</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button id="btnWalletCurrency" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="coins" class="w-4 h-4 text-emerald-600"></i> Kurs & Mata Uang
+              </button>
               <button id="btnQuickTransfer" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
                 <i data-lucide="arrow-left-right" class="w-4 h-4"></i> Transfer Antar Dompet
               </button>
@@ -672,9 +679,19 @@
             <input id="txTanggal" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">Nominal (Rp)</label>
+            <label id="txNominalLabel" class="block text-xs font-semibold mb-1">Nominal (IDR Rp)</label>
             <input id="txNominal" type="number" min="1" step="any" required placeholder="Contoh: 150000" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
+        </div>
+
+        <!-- Cross-currency transfer received amount -->
+        <div id="txCrossCurrencyWrap" class="hidden p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label id="txNominalTujuanLabel" class="text-xs font-semibold text-sky-800 dark:text-sky-200">Nominal Diterima (Dompet Tujuan)</label>
+            <button type="button" id="btnRecalcTransfer" class="text-[11px] font-semibold text-sky-700 dark:text-sky-300 underline">Hitung Kurs</button>
+          </div>
+          <input id="txNominalTujuan" type="number" min="0" step="any" placeholder="Otomatis dari kurs..." class="w-full px-3 py-2 rounded-xl border border-sky-200 dark:border-sky-700 bg-white dark:bg-slate-900 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <p id="txCrossCurrencyHint" class="text-[11px] text-sky-700/80 dark:text-sky-300/80"></p>
         </div>
 
         <div id="txCatGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -824,7 +841,11 @@
           <input id="walletNama" type="text" required placeholder="Contoh: BCA, GoPay, Rekening Tabungan" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-semibold mb-1">Saldo Awal (Rp)</label>
+          <label class="block text-xs font-semibold mb-1">Mata Uang Dompet</label>
+          <select id="walletCurrency" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+        </div>
+        <div>
+          <label id="walletSaldoAwalLabel" class="block text-xs font-semibold mb-1">Saldo Awal (IDR Rp)</label>
           <input id="walletSaldoAwal" type="number" step="any" value="0" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm tabular-nums" />
         </div>
         <div>
@@ -929,6 +950,9 @@
           <button id="btnSyncNow" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkronkan Sekarang
           </button>
+          <button id="btnAccCurrency" class="w-full py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="coins" class="w-3.5 h-3.5"></i> Pengaturan Mata Uang & Kurs
+          </button>
           <button id="btnAccBackupJson" class="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor Backup JSON
           </button>
@@ -940,6 +964,9 @@
         <div id="accSignedOutActions" class="space-y-2">
           <button id="btnOpenAuthFromMenu" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i data-lucide="log-in" class="w-3.5 h-3.5"></i> Masuk / Daftar Akun Cloud
+          </button>
+          <button id="btnAccCurrencyOffline" class="w-full py-2 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i data-lucide="coins" class="w-3.5 h-3.5"></i> Pengaturan Mata Uang & Kurs
           </button>
           <button id="btnAccBackupJsonOffline" class="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center justify-center gap-2 transition">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor Backup JSON
@@ -985,6 +1012,41 @@
     </div>
   </div>
 
+  <!-- MODAL: Pengaturan Mata Uang & Kurs -->
+  <div id="modalCurrency" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Pengaturan Mata Uang</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Kurs referensi manual — bisa diubah kapan saja</p>
+        </div>
+        <button data-close="modalCurrency" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="formCurrency" class="p-5 space-y-4 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Mata Uang Utama (Ringkasan & Grafik)</label>
+          <select id="cfgBaseCurrency" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          <p class="text-[11px] text-slate-400 mt-1">Semua total Dashboard, grafik, anggaran, dan laporan akan dikonversi otomatis ke mata uang ini.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold">Kurs ke IDR (per 1 unit mata uang asing)</label>
+            <button type="button" id="btnResetRates" class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 hover:underline">Reset Kurs Default</button>
+          </div>
+          <div id="ratesInputsGrid" class="space-y-2"></div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" data-close="modalCurrency" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm">Simpan Pengaturan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -1007,6 +1069,156 @@
       '#14b8a6', '#ec4899', '#6366f1', '#84cc16', '#f97316',
       '#06b6d4', '#a855f7', '#64748b'
     ];
+
+    // ============== MULTI-CURRENCY REGISTRY & HELPERS ==============
+    const CURRENCIES = {
+      // Indonesia
+      IDR: { code: 'IDR', symbol: 'Rp', name: 'Indonesia — Rupiah', decimals: 0, group: 'Utama' },
+      // Asia Timur & Tenggara (Negara Utama PMI)
+      TWD: { code: 'TWD', symbol: 'NT$', name: 'Taiwan — Dolar Taiwan', decimals: 0, group: 'Asia Timur & Tenggara' },
+      HKD: { code: 'HKD', symbol: 'HK$', name: 'Hong Kong — Dolar Hong Kong', decimals: 2, group: 'Asia Timur & Tenggara' },
+      KRW: { code: 'KRW', symbol: '₩', name: 'Korea Selatan — Won', decimals: 0, group: 'Asia Timur & Tenggara' },
+      JPY: { code: 'JPY', symbol: '¥', name: 'Jepang — Yen', decimals: 0, group: 'Asia Timur & Tenggara' },
+      MYR: { code: 'MYR', symbol: 'RM', name: 'Malaysia — Ringgit', decimals: 2, group: 'Asia Timur & Tenggara' },
+      SGD: { code: 'SGD', symbol: 'S$', name: 'Singapura — Dolar Singapura', decimals: 2, group: 'Asia Timur & Tenggara' },
+      BND: { code: 'BND', symbol: 'B$', name: 'Brunei — Dolar Brunei', decimals: 2, group: 'Asia Timur & Tenggara' },
+      MOP: { code: 'MOP', symbol: 'MOP$', name: 'Makau — Pataca', decimals: 2, group: 'Asia Timur & Tenggara' },
+      // Timur Tengah
+      SAR: { code: 'SAR', symbol: 'SAR ', name: 'Arab Saudi — Riyal', decimals: 2, group: 'Timur Tengah' },
+      AED: { code: 'AED', symbol: 'AED ', name: 'UEA / Dubai — Dirham', decimals: 2, group: 'Timur Tengah' },
+      QAR: { code: 'QAR', symbol: 'QAR ', name: 'Qatar — Riyal', decimals: 2, group: 'Timur Tengah' },
+      KWD: { code: 'KWD', symbol: 'KWD ', name: 'Kuwait — Dinar', decimals: 3, group: 'Timur Tengah' },
+      OMR: { code: 'OMR', symbol: 'OMR ', name: 'Oman — Rial', decimals: 3, group: 'Timur Tengah' },
+      BHD: { code: 'BHD', symbol: 'BHD ', name: 'Bahrain — Dinar', decimals: 3, group: 'Timur Tengah' },
+      JOD: { code: 'JOD', symbol: 'JOD ', name: 'Yordania — Dinar', decimals: 3, group: 'Timur Tengah' },
+      // Eropa, Pasifik & Amerika Utara
+      USD: { code: 'USD', symbol: '$', name: 'Amerika Serikat — Dolar AS', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      EUR: { code: 'EUR', symbol: '€', name: 'Eropa — Euro', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      GBP: { code: 'GBP', symbol: '£', name: 'Inggris — Poundsterling', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      AUD: { code: 'AUD', symbol: 'A$', name: 'Australia — Dolar Australia', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      NZD: { code: 'NZD', symbol: 'NZ$', name: 'Selandia Baru — Dolar NZ', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      CAD: { code: 'CAD', symbol: 'C$', name: 'Kanada — Dolar Kanada', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      PLN: { code: 'PLN', symbol: 'zł', name: 'Polandia — Zloty', decimals: 2, group: 'Eropa, Pasifik & Lainnya' },
+      TRY: { code: 'TRY', symbol: '₺', name: 'Turki — Lira Turki', decimals: 2, group: 'Eropa, Pasifik & Lainnya' }
+    };
+    const DEFAULT_EXCHANGE_RATES = {
+      IDR: 1,
+      TWD: 500,
+      HKD: 2080,
+      KRW: 11.5,
+      JPY: 105,
+      MYR: 3650,
+      SGD: 12000,
+      BND: 12000,
+      MOP: 2020,
+      SAR: 4320,
+      AED: 4410,
+      QAR: 4450,
+      KWD: 52700,
+      OMR: 42100,
+      BHD: 43000,
+      JOD: 22850,
+      USD: 16200,
+      EUR: 17300,
+      GBP: 20400,
+      AUD: 10400,
+      NZD: 9400,
+      CAD: 11400,
+      PLN: 4000,
+      TRY: 460
+    };
+
+    function ensureCurrencyDefaults(dataObj) {
+      if (!dataObj) return dataObj;
+      if (!dataObj.baseCurrency || !CURRENCIES[dataObj.baseCurrency]) {
+        dataObj.baseCurrency = 'IDR';
+      }
+      if (!dataObj.exchangeRates || typeof dataObj.exchangeRates !== 'object') {
+        dataObj.exchangeRates = { ...DEFAULT_EXCHANGE_RATES };
+      } else {
+        Object.keys(DEFAULT_EXCHANGE_RATES).forEach(code => {
+          const val = Number(dataObj.exchangeRates[code]);
+          if (!val || val <= 0 || isNaN(val)) {
+            dataObj.exchangeRates[code] = DEFAULT_EXCHANGE_RATES[code];
+          }
+        });
+        dataObj.exchangeRates.IDR = 1;
+      }
+      if (Array.isArray(dataObj.accounts)) {
+        dataObj.accounts.forEach(a => {
+          if (!a.currency || !CURRENCIES[a.currency]) a.currency = 'IDR';
+        });
+      }
+      return dataObj;
+    }
+
+    function getBaseCurrency() {
+      return (state.data && state.data.baseCurrency && CURRENCIES[state.data.baseCurrency]) ? state.data.baseCurrency : 'IDR';
+    }
+
+    function getExchangeRate(code) {
+      if (code === 'IDR') return 1;
+      const r = state.data && state.data.exchangeRates && Number(state.data.exchangeRates[code]);
+      return (r && r > 0) ? r : (DEFAULT_EXCHANGE_RATES[code] || 1);
+    }
+
+    function convertAmount(amount, fromCur, toCur) {
+      const n = Number(amount) || 0;
+      const f = CURRENCIES[fromCur] ? fromCur : 'IDR';
+      const t = CURRENCIES[toCur] ? toCur : 'IDR';
+      if (f === t) return n;
+      const inIdr = n * getExchangeRate(f);
+      return inIdr / getExchangeRate(t);
+    }
+
+    function formatMoney(amount, currency = null) {
+      const code = (currency && CURRENCIES[currency]) ? currency : getBaseCurrency();
+      const meta = CURRENCIES[code] || CURRENCIES.IDR;
+      const n = Number(amount) || 0;
+      const neg = n < 0;
+      const abs = Math.abs(n);
+      const dec = meta.decimals;
+      let formatted;
+      if (dec === 0) {
+        formatted = Math.round(abs).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      } else {
+        const fixed = abs.toFixed(dec);
+        const [intPart, decPart] = fixed.split('.');
+        formatted = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + decPart;
+      }
+      const sep = (meta.symbol === 'Rp' || meta.symbol.endsWith(' ')) ? ' ' : '';
+      return (neg ? '-' : '') + meta.symbol.trimEnd() + sep + formatted;
+    }
+
+    function getAccountCurrency(accountName) {
+      if (!state.data || !Array.isArray(state.data.accounts)) return 'IDR';
+      const acc = state.data.accounts.find(a => a.nama === accountName);
+      return (acc && acc.currency && CURRENCIES[acc.currency]) ? acc.currency : 'IDR';
+    }
+
+    function getTxCurrency(t) {
+      if (t && t.currency && CURRENCIES[t.currency]) return t.currency;
+      return getAccountCurrency(t ? t.akun : '');
+    }
+
+    function txAmountInBase(t) {
+      return convertAmount(Number(t.nominal) || 0, getTxCurrency(t), getBaseCurrency());
+    }
+
+    function formatCompactAxis(v) {
+      const cur = getBaseCurrency();
+      const meta = CURRENCIES[cur] || CURRENCIES.IDR;
+      const abs = Math.abs(v);
+      const sign = v < 0 ? '-' : '';
+      if (cur === 'IDR' || cur === 'KRW' || cur === 'JPY') {
+        if (abs >= 1e6) return sign + (abs / 1e6).toFixed(1) + 'jt';
+        if (abs >= 1e3) return sign + (abs / 1e3).toFixed(0) + 'rb';
+        return sign + abs.toFixed(0);
+      }
+      if (abs >= 1e6) return sign + meta.symbol.trim() + (abs / 1e6).toFixed(1) + 'M';
+      if (abs >= 1e3) return sign + meta.symbol.trim() + (abs / 1e3).toFixed(1) + 'k';
+      return sign + meta.symbol.trim() + abs.toFixed(0);
+    }
 
     // ============== STATE ==============
     let state = {
@@ -1045,11 +1257,11 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.transactions) && Array.isArray(parsed.accounts) && Array.isArray(parsed.categories)) {
             if (!Array.isArray(parsed.budgets)) parsed.budgets = [];
-            return parsed;
+            return ensureCurrencyDefaults(parsed);
           }
         }
       } catch (e) { console.warn('localStorage load failed:', e); }
-      return deepClone(SEED_DATA);
+      return ensureCurrencyDefaults(deepClone(SEED_DATA));
     }
 
     function saveStateData(skipCloud = false) {
@@ -1062,10 +1274,7 @@
     }
 
     function formatRp(num) {
-      const n = Number(num) || 0;
-      const abs = Math.abs(Math.round(n));
-      const formatted = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return (n < 0 ? '-Rp ' : 'Rp ') + formatted;
+      return formatMoney(num, getBaseCurrency());
     }
 
     function formatMonthLabel(ym, short = false) {
@@ -1123,7 +1332,18 @@
           if (map[t.akun]) { map[t.akun].pengeluaran += nom; map[t.akun].saldoAkhir -= nom; }
         } else if (t.jenis === 'Transfer') {
           if (map[t.akun]) { map[t.akun].transferKeluar += nom; map[t.akun].saldoAkhir -= nom; }
-          if (t.akunTujuan && map[t.akunTujuan]) { map[t.akunTujuan].transferMasuk += nom; map[t.akunTujuan].saldoAkhir += nom; }
+          if (t.akunTujuan && map[t.akunTujuan]) {
+            const srcCur = map[t.akun] ? (map[t.akun].currency || 'IDR') : (t.currency || 'IDR');
+            const dstCur = map[t.akunTujuan].currency || 'IDR';
+            let received = nom;
+            if (srcCur !== dstCur) {
+              received = (t.nominalTujuan !== undefined && t.nominalTujuan !== null && t.nominalTujuan !== '' && Number(t.nominalTujuan) > 0)
+                ? Number(t.nominalTujuan)
+                : convertAmount(nom, srcCur, dstCur);
+            }
+            map[t.akunTujuan].transferMasuk += received;
+            map[t.akunTujuan].saldoAkhir += received;
+          }
         }
       });
       return map;
@@ -1187,9 +1407,13 @@
     }
 
     function refreshAll() {
+      ensureCurrencyDefaults(state.data);
+      const baseCur = getBaseCurrency();
+      const badgeEl = document.getElementById('dashCurrencyBadge');
+      if (badgeEl) badgeEl.textContent = baseCur;
       const balMap = computeAccountBalances();
-      const totalBal = Object.values(balMap).reduce((s, a) => s + a.saldoAkhir, 0);
-      document.getElementById('sidebarTotalBalance').textContent = formatRp(totalBal);
+      const totalBal = Object.values(balMap).reduce((s, a) => s + convertAmount(a.saldoAkhir, a.currency || 'IDR', baseCur), 0);
+      document.getElementById('sidebarTotalBalance').textContent = formatMoney(totalBal, baseCur);
       document.getElementById('navTxCount').textContent = state.data.transactions.length;
       populateFilterSelects();
       renderActiveView();
@@ -1266,7 +1490,7 @@
       const txs = getDashFilteredTx();
       let inc = 0, incCnt = 0, exp = 0, expCnt = 0;
       txs.forEach(t => {
-        const nom = Number(t.nominal) || 0;
+        const nom = txAmountInBase(t);
         if (t.jenis === 'Pemasukan') { inc += nom; incCnt++; }
         else if (t.jenis === 'Pengeluaran') { exp += nom; expCnt++; }
       });
@@ -1291,16 +1515,23 @@
       // Wallets list
       const balMap = computeAccountBalances();
       const balList = Object.values(balMap);
-      const totalBal = balList.reduce((s, a) => s + a.saldoAkhir, 0);
-      document.getElementById('dashWalletsList').innerHTML = balList.map(a => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xs font-bold">${escapeHtml(a.nama.slice(0,2).toUpperCase())}</span>
-            <span class="text-sm font-medium">${escapeHtml(a.nama)}</span>
+      const baseCurD = getBaseCurrency();
+      const totalBal = balList.reduce((s, a) => s + convertAmount(a.saldoAkhir, a.currency || 'IDR', baseCurD), 0);
+      document.getElementById('dashWalletsList').innerHTML = balList.map(a => {
+        const cur = a.currency || 'IDR';
+        const showEq = cur !== baseCurD;
+        return `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0">${escapeHtml(cur)}</span>
+            <span class="text-sm font-medium truncate">${escapeHtml(a.nama)}</span>
           </div>
-          <span class="text-sm font-bold tabular-nums ${a.saldoAkhir < 0 ? 'text-rose-600 dark:text-rose-400' : ''}">${formatRp(a.saldoAkhir)}</span>
-        </div>
-      `).join('');
+          <div class="text-right shrink-0">
+            <span class="text-sm font-bold tabular-nums block ${a.saldoAkhir < 0 ? 'text-rose-600 dark:text-rose-400' : ''}">${formatMoney(a.saldoAkhir, cur)}</span>
+            ${showEq ? `<span class="text-[10px] text-slate-400 tabular-nums">≈ ${formatMoney(convertAmount(a.saldoAkhir, cur, baseCurD), baseCurD)}</span>` : ''}
+          </div>
+        </div>`;
+      }).join('');
       document.getElementById('dashWalletsTotal').textContent = formatRp(totalBal);
 
       // Budget snapshot for selected month (or fallback to 2026-10 note)
@@ -1318,7 +1549,7 @@
         snapEl.innerHTML = monthBudgets.slice(0, 5).map(b => {
           const spent = state.data.transactions
             .filter(t => t.jenis === 'Pengeluaran' && t.tanggal.startsWith(targetMonth) && t.kategori === b.kategori)
-            .reduce((s, t) => s + Number(t.nominal), 0);
+            .reduce((s, t) => s + txAmountInBase(t), 0);
           const pct = b.limit > 0 ? (spent / b.limit) * 100 : 0;
           const barCol = pct > 100 ? 'bg-rose-500' : (pct >= 80 ? 'bg-amber-500' : 'bg-emerald-500');
           return `
@@ -1359,7 +1590,7 @@
                     <div class="text-xs font-semibold truncate">${escapeHtml(t.deskripsi || t.subkategori || t.kategori || t.jenis)}</div>
                     <div class="text-[11px] text-slate-400 truncate">${formatDateId(t.tanggal)} · ${escapeHtml(isTrf ? `${t.akun}→${t.akunTujuan}` : t.akun)}</div>
                   </div>
-                  <div class="text-xs font-bold tabular-nums whitespace-nowrap shrink-0 ${amtClass}">${prefix}${formatRp(t.nominal)}</div>
+                  <div class="text-right shrink-0"><div class="text-xs font-bold tabular-nums whitespace-nowrap ${amtClass}">${prefix}${formatMoney(t.nominal, getTxCurrency(t))}</div>${getTxCurrency(t) !== getBaseCurrency() ? `<div class="text-[10px] text-slate-400 tabular-nums">≈ ${formatMoney(txAmountInBase(t), getBaseCurrency())}</div>` : ''}</div>
                 </div>
               `;
             }).join('');
@@ -1380,7 +1611,7 @@
                 <div class="text-[11px] text-slate-400">${escapeHtml(isTrf ? `${t.akun} → ${t.akunTujuan}` : `${t.kategori}${t.subkategori ? ' · ' + t.subkategori : ''}`)}</div>
               </td>
               <td class="py-2.5 pr-3 text-xs text-slate-500 dark:text-slate-400 hidden sm:table-cell whitespace-nowrap">${escapeHtml(t.akun)}</td>
-              <td class="py-2.5 text-right font-semibold text-sm tabular-nums whitespace-nowrap ${amtClass}">${prefix}${formatRp(t.nominal)}</td>
+              <td class="py-2.5 text-right tabular-nums whitespace-nowrap"><div class="font-semibold text-sm ${amtClass}">${prefix}${formatMoney(t.nominal, getTxCurrency(t))}</div>${getTxCurrency(t) !== getBaseCurrency() ? `<div class="text-[10px] text-slate-400">≈ ${formatMoney(txAmountInBase(t), getBaseCurrency())}</div>` : ''}</td>
             </tr>
           `;
         }).join('');
@@ -1401,8 +1632,8 @@
         state.data.transactions.forEach(t => {
           if (!t.tanggal.startsWith(m)) return;
           if (state.dashAccount !== 'ALL' && t.akun !== state.dashAccount) return;
-          if (t.jenis === 'Pemasukan') i += Number(t.nominal);
-          if (t.jenis === 'Pengeluaran') o += Number(t.nominal);
+          if (t.jenis === 'Pemasukan') i += txAmountInBase(t);
+          if (t.jenis === 'Pengeluaran') o += txAmountInBase(t);
         });
         monthlyIn.push(i);
         monthlyOut.push(o);
@@ -1432,7 +1663,7 @@
             x: { grid: { display: false }, ticks: { color: textCol, font: { family: 'Inter' } } },
             y: {
               grid: { color: gridCol },
-              ticks: { color: textCol, callback: v => v >= 1e6 ? (v / 1e6).toFixed(1) + 'jt' : (v >= 1e3 ? (v / 1e3).toFixed(0) + 'rb' : v) }
+              ticks: { color: textCol, callback: v => formatCompactAxis(v) }
             }
           }
         }
@@ -1467,7 +1698,7 @@
             x: { grid: { display: false }, ticks: { color: textCol } },
             y: {
               grid: { color: gridCol },
-              ticks: { color: textCol, callback: v => (v < 0 ? '-' : '') + (Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(1) + 'jt' : (Math.abs(v) / 1e3).toFixed(0) + 'rb') }
+              ticks: { color: textCol, callback: v => formatCompactAxis(v) }
             }
           }
         }
@@ -1478,7 +1709,7 @@
       const catTotals = {};
       txs.forEach(t => {
         const k = t.kategori || '📦 Lain-lain';
-        catTotals[k] = (catTotals[k] || 0) + Number(t.nominal);
+        catTotals[k] = (catTotals[k] || 0) + txAmountInBase(t);
       });
       const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
       const totalExp = sortedCats.reduce((s, [, v]) => s + v, 0);
@@ -1555,8 +1786,8 @@
 
     function renderTransactions() {
       const rows = getFilteredTransactions();
-      const totalIn = rows.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + Number(t.nominal), 0);
-      const totalOut = rows.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + Number(t.nominal), 0);
+      const totalIn = rows.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + txAmountInBase(t), 0);
+      const totalOut = rows.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + txAmountInBase(t), 0);
 
       document.getElementById('txSummaryBar').innerHTML = `
         <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${rows.length} transaksi</span>
@@ -1595,7 +1826,7 @@
                         <div class="text-sm font-semibold leading-snug break-words">${escapeHtml(t.deskripsi || t.subkategori || t.kategori || t.jenis)}</div>
                         <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(isTrf ? `${t.akun} → ${t.akunTujuan || '-'}` : `${t.kategori || '-'}${t.subkategori ? ' · ' + t.subkategori : ''}`)}</div>
                       </div>
-                      <div class="text-sm font-bold tabular-nums whitespace-nowrap shrink-0 ${amtCol}">${prefix}${formatRp(t.nominal)}</div>
+                      <div class="text-right shrink-0"><div class="text-sm font-bold tabular-nums whitespace-nowrap ${amtCol}">${prefix}${formatMoney(t.nominal, getTxCurrency(t))}</div>${getTxCurrency(t) !== getBaseCurrency() ? `<div class="text-[10px] text-slate-400 tabular-nums">≈ ${formatMoney(txAmountInBase(t), getBaseCurrency())}</div>` : ''}</div>
                     </div>
                     <div class="mt-2 flex items-center justify-between gap-2">
                       <div class="text-[11px] text-slate-400 truncate">${formatDateId(t.tanggal)} · ${escapeHtml(t.akun)}${t.metode ? ' (' + escapeHtml(t.metode) + ')' : ''}</div>
@@ -1645,7 +1876,7 @@
                 <div class="font-medium">${escapeHtml(t.akun)}${isTrf && t.akunTujuan ? ` → ${escapeHtml(t.akunTujuan)}` : ''}</div>
                 ${t.metode ? `<div class="text-[11px] text-slate-400">${escapeHtml(t.metode)}</div>` : ''}
               </td>
-              <td class="px-4 py-3 text-right font-semibold text-sm tabular-nums whitespace-nowrap ${amtCol}">${prefix}${formatRp(t.nominal)}</td>
+              <td class="px-4 py-3 text-right tabular-nums whitespace-nowrap"><div class="font-semibold text-sm ${amtCol}">${prefix}${formatMoney(t.nominal, getTxCurrency(t))}</div>${getTxCurrency(t) !== getBaseCurrency() ? `<div class="text-[10px] text-slate-400">≈ ${formatMoney(txAmountInBase(t), getBaseCurrency())}</div>` : ''}</td>
               <td class="px-4 py-3 text-center whitespace-nowrap">
                 <button data-edit-tx="${t.id}" class="p-1.5 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition" title="Edit">
                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
@@ -1687,7 +1918,7 @@
       const totalSpentBudgeted = budgets.reduce((s, b) => {
         const sp = state.data.transactions
           .filter(t => t.jenis === 'Pengeluaran' && t.tanggal.startsWith(m) && t.kategori === b.kategori)
-          .reduce((a, t) => a + Number(t.nominal), 0);
+          .reduce((a, t) => a + txAmountInBase(t), 0);
         return s + sp;
       }, 0);
       const totalRemaining = totalBudget - totalSpentBudgeted;
@@ -1716,7 +1947,7 @@
       bGrid.innerHTML = budgets.map(b => {
         const spent = state.data.transactions
           .filter(t => t.jenis === 'Pengeluaran' && t.tanggal.startsWith(m) && t.kategori === b.kategori)
-          .reduce((a, t) => a + Number(t.nominal), 0);
+          .reduce((a, t) => a + txAmountInBase(t), 0);
         const rem = Number(b.limit) - spent;
         const pct = b.limit > 0 ? (spent / b.limit) * 100 : 0;
         const statusBadge = pct > 100
@@ -1793,37 +2024,44 @@
     function renderWallets() {
       const balMap = computeAccountBalances();
       const list = Object.values(balMap);
-      const total = list.reduce((s, a) => s + a.saldoAkhir, 0);
+      const baseCurW = getBaseCurrency();
+      const total = list.reduce((s, a) => s + convertAmount(a.saldoAkhir, a.currency || 'IDR', baseCurW), 0);
 
-      document.getElementById('walletTotalBanner').textContent = formatRp(total);
-      document.getElementById('walletBannerMeta').textContent = `${list.length} dompet/akun aktif · Dihitung otomatis dari riwayat transaksi`;
+      document.getElementById('walletTotalBanner').textContent = formatMoney(total, baseCurW);
+      document.getElementById('walletBannerMeta').textContent = `${list.length} dompet/akun aktif · Total dikonversi ke ${baseCurW}`;
 
-      document.getElementById('walletsGrid').innerHTML = list.map(a => `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
-          <div class="flex items-start justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                <i data-lucide="wallet" class="w-5 h-5"></i>
+      document.getElementById('walletsGrid').innerHTML = list.map(a => {
+        const cur = a.currency || 'IDR';
+        const showEq = cur !== baseCurW;
+        return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[11px] font-bold shrink-0">
+                ${escapeHtml(cur)}
               </div>
-              <div>
-                <h4 class="font-bold text-base">${escapeHtml(a.nama)}</h4>
-                <p class="text-[11px] text-slate-400">${escapeHtml(a.catatan || 'Saldo awal: ' + formatRp(a.saldoAwal))}</p>
+              <div class="min-w-0">
+                <h4 class="font-bold text-base truncate">${escapeHtml(a.nama)}</h4>
+                <p class="text-[11px] text-slate-400 truncate">${escapeHtml(a.catatan || 'Saldo awal: ' + formatMoney(a.saldoAwal, cur))}</p>
               </div>
             </div>
-            <div class="flex gap-1">
+            <div class="flex gap-1 shrink-0">
               <button data-edit-wallet="${a.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
               <button data-del-wallet="${a.id}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
-          <div class="text-2xl font-extrabold tabular-nums ${a.saldoAkhir < 0 ? 'text-rose-600 dark:text-rose-400' : ''}">${formatRp(a.saldoAkhir)}</div>
-          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] tabular-nums">
-            <div><span class="text-slate-400 block">Pemasukan</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">+${formatRp(a.pemasukan)}</span></div>
-            <div><span class="text-slate-400 block">Pengeluaran</span><span class="font-semibold text-rose-600 dark:text-rose-400">-${formatRp(a.pengeluaran)}</span></div>
-            <div><span class="text-slate-400 block">Transfer Masuk</span><span class="font-semibold text-sky-600 dark:text-sky-400">+${formatRp(a.transferMasuk)}</span></div>
-            <div><span class="text-slate-400 block">Transfer Keluar</span><span class="font-semibold text-amber-600 dark:text-amber-400">-${formatRp(a.transferKeluar)}</span></div>
+          <div>
+            <div class="text-2xl font-extrabold tabular-nums ${a.saldoAkhir < 0 ? 'text-rose-600 dark:text-rose-400' : ''}">${formatMoney(a.saldoAkhir, cur)}</div>
+            ${showEq ? `<div class="text-xs text-slate-400 tabular-nums mt-0.5">≈ ${formatMoney(convertAmount(a.saldoAkhir, cur, baseCurW), baseCurW)}</div>` : ''}
           </div>
-        </div>
-      `).join('');
+          <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] tabular-nums">
+            <div><span class="text-slate-400 block">Pemasukan</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">+${formatMoney(a.pemasukan, cur)}</span></div>
+            <div><span class="text-slate-400 block">Pengeluaran</span><span class="font-semibold text-rose-600 dark:text-rose-400">-${formatMoney(a.pengeluaran, cur)}</span></div>
+            <div><span class="text-slate-400 block">Transfer Masuk</span><span class="font-semibold text-sky-600 dark:text-sky-400">+${formatMoney(a.transferMasuk, cur)}</span></div>
+            <div><span class="text-slate-400 block">Transfer Keluar</span><span class="font-semibold text-amber-600 dark:text-amber-400">-${formatMoney(a.transferKeluar, cur)}</span></div>
+          </div>
+        </div>`;
+      }).join('');
 
       const transfers = state.data.transactions.filter(t => t.jenis === 'Transfer').sort((a, b) => b.tanggal.localeCompare(a.tanggal));
       const trfMob = document.getElementById('transferHistoryMobile');
@@ -1835,7 +2073,7 @@
                 <div class="text-xs font-semibold truncate">${escapeHtml(t.akun)} <span class="text-sky-500">→</span> ${escapeHtml(t.akunTujuan || '-')}</div>
                 <div class="text-[11px] text-slate-400 truncate">${formatDateId(t.tanggal)} · ${escapeHtml(t.deskripsi || t.catatan || 'Transfer antar dompet')}</div>
               </div>
-              <div class="text-xs font-bold text-sky-600 dark:text-sky-400 tabular-nums whitespace-nowrap shrink-0">${formatRp(t.nominal)}</div>
+              <div class="text-right shrink-0"><div class="text-xs font-bold text-sky-600 dark:text-sky-400 tabular-nums whitespace-nowrap">${formatMoney(t.nominal, getTxCurrency(t))}</div>${t.akunTujuan && getAccountCurrency(t.akunTujuan) !== getTxCurrency(t) ? `<div class="text-[10px] text-slate-400 tabular-nums">→ ${formatMoney(t.nominalTujuan || convertAmount(t.nominal, getTxCurrency(t), getAccountCurrency(t.akunTujuan)), getAccountCurrency(t.akunTujuan))}</div>` : ''}</div>
             </div>
           `).join('')
           : `<div class="py-6 text-center text-xs text-slate-400">Belum ada riwayat transfer.</div>`;
@@ -1846,7 +2084,7 @@
             <td class="py-2.5 pr-3 text-xs text-slate-500 whitespace-nowrap tabular-nums">${formatDateId(t.tanggal)}</td>
             <td class="py-2.5 pr-3 text-xs font-semibold whitespace-nowrap">${escapeHtml(t.akun)} <span class="text-sky-500">→</span> ${escapeHtml(t.akunTujuan || '-')}</td>
             <td class="py-2.5 pr-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(t.deskripsi || t.catatan || 'Transfer antar dompet')}</td>
-            <td class="py-2.5 text-right font-semibold text-sky-600 dark:text-sky-400 tabular-nums whitespace-nowrap">${formatRp(t.nominal)}</td>
+            <td class="py-2.5 text-right tabular-nums whitespace-nowrap"><div class="font-semibold text-sky-600 dark:text-sky-400">${formatMoney(t.nominal, getTxCurrency(t))}</div>${t.akunTujuan && getAccountCurrency(t.akunTujuan) !== getTxCurrency(t) ? `<div class="text-[10px] text-slate-400">→ ${formatMoney(t.nominalTujuan || convertAmount(t.nominal, getTxCurrency(t), getAccountCurrency(t.akunTujuan)), getAccountCurrency(t.akunTujuan))}</div>` : ''}</td>
           </tr>
         `).join('')
         : `<tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">Belum ada riwayat transfer.</td></tr>`;
@@ -1861,8 +2099,8 @@
       if (repMonthMob) {
         repMonthMob.innerHTML = months.map(m => {
           const mtx = state.data.transactions.filter(t => t.tanggal.startsWith(m));
-          const inc = mtx.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + Number(t.nominal), 0);
-          const out = mtx.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + Number(t.nominal), 0);
+          const inc = mtx.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + txAmountInBase(t), 0);
+          const out = mtx.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + txAmountInBase(t), 0);
           const net = inc - out;
           const rate = inc > 0 ? (net / inc) * 100 : 0;
           return `
@@ -1882,9 +2120,9 @@
       }
       document.getElementById('reportMonthlyBody').innerHTML = months.map(m => {
         const mtx = state.data.transactions.filter(t => t.tanggal.startsWith(m));
-        const inc = mtx.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + Number(t.nominal), 0);
-        const out = mtx.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + Number(t.nominal), 0);
-        const trf = mtx.filter(t => t.jenis === 'Transfer').reduce((s, t) => s + Number(t.nominal), 0);
+        const inc = mtx.filter(t => t.jenis === 'Pemasukan').reduce((s, t) => s + txAmountInBase(t), 0);
+        const out = mtx.filter(t => t.jenis === 'Pengeluaran').reduce((s, t) => s + txAmountInBase(t), 0);
+        const trf = mtx.filter(t => t.jenis === 'Transfer').reduce((s, t) => s + txAmountInBase(t), 0);
         const net = inc - out;
         const rate = inc > 0 ? (net / inc) * 100 : 0;
         return `
@@ -1907,7 +2145,7 @@
       rTx.forEach(t => {
         const k = t.kategori || '📦 Lain-lain';
         if (!map[k]) map[k] = { total: 0, count: 0 };
-        map[k].total += Number(t.nominal);
+        map[k].total += txAmountInBase(t);
         map[k].count++;
       });
       const grandTotal = Object.values(map).reduce((s, x) => s + x.total, 0);
@@ -2031,8 +2269,91 @@
         }
         setTxModalType(forceType || 'Pengeluaran');
       }
+      if (tx && tx.nominalTujuan !== undefined && tx.nominalTujuan !== null && tx.nominalTujuan !== '') {
+        document.getElementById('txNominalTujuan').value = tx.nominalTujuan;
+      } else {
+        document.getElementById('txNominalTujuan').value = '';
+      }
+      updateTxCurrencyUI(!tx || !tx.nominalTujuan);
       document.getElementById('modalTx').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
+    }
+
+    function updateTxCurrencyUI(autoRecalc = false) {
+      const jenis = document.getElementById('txJenis').value;
+      const srcAcc = document.getElementById('txAkun').value;
+      const dstAcc = document.getElementById('txAkunTujuan').value;
+      const srcCur = getAccountCurrency(srcAcc);
+      const dstCur = getAccountCurrency(dstAcc);
+      const srcMeta = CURRENCIES[srcCur] || CURRENCIES.IDR;
+      document.getElementById('txNominalLabel').textContent = `Nominal (${srcCur} ${srcMeta.symbol.trim()})`;
+      document.getElementById('txNominal').step = srcMeta.decimals === 0 ? '1' : 'any';
+
+      const isCross = jenis === 'Transfer' && srcAcc !== dstAcc && srcCur !== dstCur;
+      const wrap = document.getElementById('txCrossCurrencyWrap');
+      wrap.classList.toggle('hidden', !isCross);
+      if (isCross) {
+        const dstMeta = CURRENCIES[dstCur] || CURRENCIES.IDR;
+        document.getElementById('txNominalTujuanLabel').textContent = `Nominal Diterima (${dstCur} ${dstMeta.symbol.trim()})`;
+        const amt = parseFloat(document.getElementById('txNominal').value) || 0;
+        const rate = convertAmount(1, srcCur, dstCur);
+        document.getElementById('txCrossCurrencyHint').textContent = `Kurs referensi: 1 ${srcCur} ≈ ${rate.toLocaleString('id-ID', { maximumFractionDigits: dstMeta.decimals === 0 ? 2 : 4 })} ${dstCur} (bisa diubah manual)`;
+        if (autoRecalc && amt > 0) {
+          const conv = convertAmount(amt, srcCur, dstCur);
+          document.getElementById('txNominalTujuan').value = dstMeta.decimals === 0 ? Math.round(conv) : conv.toFixed(dstMeta.decimals);
+        }
+      }
+    }
+
+    function populateCurrencySelect(selectEl, selectedCode) {
+      const groups = {};
+      Object.values(CURRENCIES).forEach(c => {
+        const g = c.group || 'Lainnya';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(c);
+      });
+      selectEl.innerHTML = Object.entries(groups).map(([gName, items]) =>
+        `<optgroup label="${escapeHtml(gName)}">` +
+        items.map(c => `<option value="${c.code}">${c.code} (${c.symbol.trim()}) — ${escapeHtml(c.name)}</option>`).join('') +
+        `</optgroup>`
+      ).join('');
+      selectEl.value = CURRENCIES[selectedCode] ? selectedCode : 'IDR';
+    }
+
+    function openCurrencyModal() {
+      ensureCurrencyDefaults(state.data);
+      populateCurrencySelect(document.getElementById('cfgBaseCurrency'), getBaseCurrency());
+      renderRatesInputs(state.data.exchangeRates);
+      document.getElementById('modalCurrency').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderRatesInputs(ratesObj) {
+      const grid = document.getElementById('ratesInputsGrid');
+      const groups = {};
+      Object.values(CURRENCIES).filter(c => c.code !== 'IDR').forEach(c => {
+        const g = c.group || 'Lainnya';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(c);
+      });
+      grid.innerHTML = Object.entries(groups).map(([gName, items]) => `
+        <div class="pt-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">${escapeHtml(gName)}</div>
+          <div class="space-y-1.5">
+            ${items.map(c => {
+              const val = (ratesObj && Number(ratesObj[c.code]) > 0) ? ratesObj[c.code] : DEFAULT_EXCHANGE_RATES[c.code];
+              return `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold truncate">${c.code} (${c.symbol.trim()}) <span class="font-normal text-slate-500">· ${escapeHtml(c.name.split(' — ')[0])}</span></div>
+                    <div class="text-[10px] text-slate-400">1 ${c.code} = ? IDR</div>
+                  </div>
+                  <input type="number" min="0.0001" step="any" data-rate-code="${c.code}" value="${val}" class="w-24 sm:w-28 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-right tabular-nums font-semibold shrink-0 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
     }
 
     // ============== MODALS: BUDGET / CAT / WALLET ==============
@@ -2075,15 +2396,21 @@
 
     function openWalletModal(acc = null) {
       if (acc) {
+        const cur = acc.currency || 'IDR';
         document.getElementById('modalWalletTitle').textContent = 'Edit Dompet';
         document.getElementById('walletId').value = acc.id;
         document.getElementById('walletNama').value = acc.nama;
+        populateCurrencySelect(document.getElementById('walletCurrency'), cur);
+        document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${(CURRENCIES[cur] || CURRENCIES.IDR).symbol.trim()})`;
         document.getElementById('walletSaldoAwal').value = acc.saldoAwal;
         document.getElementById('walletCatatan').value = acc.catatan || '';
       } else {
+        const cur = getBaseCurrency();
         document.getElementById('modalWalletTitle').textContent = 'Tambah Dompet Baru';
         document.getElementById('walletId').value = '';
         document.getElementById('walletNama').value = '';
+        populateCurrencySelect(document.getElementById('walletCurrency'), cur);
+        document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${(CURRENCIES[cur] || CURRENCIES.IDR).symbol.trim()})`;
         document.getElementById('walletSaldoAwal').value = 0;
         document.getElementById('walletCatatan').value = '';
       }
@@ -2145,13 +2472,15 @@
           if (file.name.toLowerCase().endsWith('.json')) {
             const parsed = JSON.parse(text);
             if (!Array.isArray(parsed.transactions)) throw new Error('Format JSON tidak valid.');
-            state.data = {
+            state.data = ensureCurrencyDefaults({
               meta: parsed.meta || state.data.meta,
+              baseCurrency: parsed.baseCurrency || state.data.baseCurrency,
+              exchangeRates: parsed.exchangeRates || state.data.exchangeRates,
               accounts: Array.isArray(parsed.accounts) ? parsed.accounts : state.data.accounts,
               categories: Array.isArray(parsed.categories) ? parsed.categories : state.data.categories,
               budgets: Array.isArray(parsed.budgets) ? parsed.budgets : state.data.budgets,
               transactions: parsed.transactions
-            };
+            });
             saveStateData();
             refreshAll();
             showToast(`Berhasil impor ${parsed.transactions.length} transaksi dari JSON!`);
@@ -2295,7 +2624,39 @@
 
       // Tx modal controls
       document.querySelectorAll('.txtype-btn').forEach(btn => {
-        btn.addEventListener('click', () => setTxModalType(btn.dataset.txtype));
+        btn.addEventListener('click', () => { setTxModalType(btn.dataset.txtype); updateTxCurrencyUI(true); });
+      });
+      ['txAkun', 'txAkunTujuan'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => updateTxCurrencyUI(true));
+      });
+      document.getElementById('txNominal').addEventListener('input', () => updateTxCurrencyUI(true));
+      document.getElementById('btnRecalcTransfer').addEventListener('click', () => updateTxCurrencyUI(true));
+      document.getElementById('walletCurrency').addEventListener('change', e => {
+        const cur = e.target.value || 'IDR';
+        document.getElementById('walletSaldoAwalLabel').textContent = `Saldo Awal (${cur} ${(CURRENCIES[cur] || CURRENCIES.IDR).symbol.trim()})`;
+      });
+      ['btnDashCurrency', 'btnWalletCurrency', 'btnAccCurrency', 'btnAccCurrencyOffline'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', () => { closeModal('modalAccount'); openCurrencyModal(); });
+      });
+      document.getElementById('btnResetRates').addEventListener('click', () => {
+        renderRatesInputs(DEFAULT_EXCHANGE_RATES);
+        showToast('Kurs dikembalikan ke nilai referensi default.', 'info');
+      });
+      document.getElementById('formCurrency').addEventListener('submit', e => {
+        e.preventDefault();
+        ensureCurrencyDefaults(state.data);
+        state.data.baseCurrency = document.getElementById('cfgBaseCurrency').value || 'IDR';
+        document.querySelectorAll('[data-rate-code]').forEach(inp => {
+          const code = inp.dataset.rateCode;
+          const val = parseFloat(inp.value);
+          if (val && val > 0) state.data.exchangeRates[code] = val;
+        });
+        state.data.exchangeRates.IDR = 1;
+        saveStateData();
+        closeModal('modalCurrency');
+        refreshAll();
+        showToast(`Mata uang utama diubah ke ${state.data.baseCurrency}!`);
       });
       document.getElementById('txKategori').addEventListener('change', () => populateTxSubcategories());
 
@@ -2309,6 +2670,14 @@
           showToast('Akun asal dan akun tujuan tidak boleh sama!', 'error');
           return;
         }
+        const srcCurSave = getAccountCurrency(akun);
+        const dstCurSave = jenis === 'Transfer' ? getAccountCurrency(akunTujuan) : srcCurSave;
+        const nomSave = parseFloat(document.getElementById('txNominal').value) || 0;
+        let nomTujuanSave = null;
+        if (jenis === 'Transfer' && srcCurSave !== dstCurSave) {
+          const rawTujuan = parseFloat(document.getElementById('txNominalTujuan').value);
+          nomTujuanSave = (rawTujuan && rawTujuan > 0) ? rawTujuan : convertAmount(nomSave, srcCurSave, dstCurSave);
+        }
         const txObj = {
           id: id || uid('tx'),
           tanggal: document.getElementById('txTanggal').value,
@@ -2318,7 +2687,9 @@
           deskripsi: document.getElementById('txDeskripsi').value.trim(),
           akun,
           akunTujuan,
-          nominal: parseFloat(document.getElementById('txNominal').value) || 0,
+          currency: srcCurSave,
+          nominal: nomSave,
+          ...(nomTujuanSave !== null ? { nominalTujuan: nomTujuanSave } : {}),
           metode: jenis === 'Transfer' ? 'Transfer' : document.getElementById('txMetode').value,
           berulang: document.getElementById('txBerulang').value,
           catatan: document.getElementById('txCatatan').value.trim()
@@ -2461,6 +2832,7 @@
         e.preventDefault();
         const id = document.getElementById('walletId').value;
         const nama = document.getElementById('walletNama').value.trim();
+        const currency = document.getElementById('walletCurrency').value || 'IDR';
         const saldoAwal = parseFloat(document.getElementById('walletSaldoAwal').value) || 0;
         const catatan = document.getElementById('walletCatatan').value.trim();
         if (!nama) return;
@@ -2469,7 +2841,7 @@
           const idx = state.data.accounts.findIndex(a => a.id === id);
           if (idx !== -1) {
             const oldNama = state.data.accounts[idx].nama;
-            state.data.accounts[idx] = { id, nama, saldoAwal, catatan };
+            state.data.accounts[idx] = { id, nama, currency, saldoAwal, catatan };
             if (oldNama !== nama) {
               state.data.transactions.forEach(t => {
                 if (t.akun === oldNama) t.akun = nama;
@@ -2483,7 +2855,7 @@
             showToast('Nama dompet sudah ada!', 'error');
             return;
           }
-          state.data.accounts.push({ id: uid('acc'), nama, saldoAwal, catatan });
+          state.data.accounts.push({ id: uid('acc'), nama, currency, saldoAwal, catatan });
           showToast('Dompet baru ditambahkan!');
         }
         saveStateData();
@@ -2524,7 +2896,7 @@
       });
       document.getElementById('btnRestoreSeed').addEventListener('click', () => {
         openConfirm('Pulihkan Data Awal', 'Semua perubahan lokal akan diganti dengan data asli dari Pengeluaran Bulanan MoneyLover Terbaru.xlsx (326 transaksi).', () => {
-          state.data = deepClone(SEED_DATA);
+          state.data = ensureCurrencyDefaults(deepClone(SEED_DATA));
           saveStateData();
           refreshAll();
           showToast('Data awal dari Excel berhasil dipulihkan!');
@@ -2748,7 +3120,7 @@
             const parsed = JSON.parse(docData.appStateJson);
             if (parsed && Array.isArray(parsed.transactions) && Array.isArray(parsed.accounts) && Array.isArray(parsed.categories)) {
               fbIsApplyingRemote = true;
-              state.data = parsed;
+              state.data = ensureCurrencyDefaults(parsed);
               if (!Array.isArray(state.data.budgets)) state.data.budgets = [];
               saveStateData(true);
               refreshAll();
